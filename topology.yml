@@ -2,11 +2,11 @@ name: demo-sdls
 
 hosts:
   
-  - name: kali
-    base_box:
-      image: kali
-      mgmt_user: debian
-    flavor: 2C-4GB-40GB
+#  - name: kali
+#    base_box:
+#      image: kali
+#      mgmt_user: debian
+#    flavor: 2C-4GB-40GB
 
   - name: wazuh
     base_box:
@@ -32,7 +32,7 @@ hosts:
 routers:
   - name: kali-router
     base_box:
-      image: debian-9-x86_64 
+      image: Debian 11 Bullseye x86_64 
       mgmt_user: debian   
     flavor: 1C-2GB-20GB
   
@@ -67,9 +67,9 @@ net_mappings:
     network: kali-network
     ip: 192.168.1.10
 
-  - host: kali
-    network: kali-network
-    ip: 192.168.1.11
+#  - host: kali
+#    network: kali-network
+#    ip: 192.168.1.11
 
 #  - host: kypoubuntu
 #    network: kali-network
