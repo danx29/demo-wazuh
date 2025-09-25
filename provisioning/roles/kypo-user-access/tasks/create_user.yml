@@ -1,0 +1,32 @@
+- name: ensure existence of user
+  user:
+    name: '{{ kypo_user_access_username }}'
+    #shell: /bin/bash
+    shell: '{% if ansible_os_family == "FreeBSD" %}/bin/tcsh{% else %}/bin/bash{% endif %}'
+
+- name: ensure existence of SSH directory
+  file:
+    path: '{% if ansible_os_family == "FreeBSD" %}/usr/home/{{ kypo_user_access_username }}/.ssh{% else %}/home/{{ kypo_user_access_username }}/.ssh{% endif %}'
+    state: directory
+    owner: '{{ kypo_user_access_username }}'
+    group: '{{ kypo_user_access_username }}'
+    mode: 0700
+    #path: /home/{{ kypo_user_access_username }}/.ssh
+    #state: directory
+    #owner: '{{ kypo_user_access_username }}'
+    #group: '{{ kypo_user_access_username }}'
+    #mode: 0700
+
+- name: add public key to authorized keys
+  authorized_key:
+    user: '{{ kypo_user_access_username }}'
+    key: '{{ lookup("file", kypo_user_access_ssh_public_key) }}'
+    key_options: '{{ kypo_user_access_ssh_public_key_options | default(omit)}}'
+  when: ansible_os_family != "FreeBSD"
+
+- name: set password if defined
+  user:
+    name: '{{ kypo_user_access_username }}'
+    password: '{{ kypo_user_access_password | password_hash("sha512") }}'
+  #when: kypo_user_access_password is defined and kypo_user_access_password
+  when: kypo_user_access_password is defined and kypo_user_access_password and ansible_os_family != "FreeBSD"

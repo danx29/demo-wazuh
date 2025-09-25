@@ -1,0 +1,97 @@
+name: demo-sdls
+
+hosts:
+  
+  - name: kali
+    base_box:
+      image: kali
+      mgmt_user: debian
+    flavor: 2C-4GB-40GB
+
+  - name: wazuh
+    base_box:
+      image: serverwazuh
+      mgmt_user: ubuntu
+    flavor: 4C-8GB-100GB
+#
+#  - name: kypoubuntu
+#    base_box:
+#      image: KypoUbuntu2204
+#      mgmt_user: ubuntu
+#    flavor: 4C-4GB-20GB
+#
+#  - name: eutubuntuserver
+#    base_box:
+#      image: EUTUbuntuServer2404
+#      mgmt_user: ubuntu
+#    flavor: 4C-8GB-50GB
+#    
+
+  
+
+routers:
+  - name: kali-router
+    base_box:
+      image: debian-9-x86_64 
+      mgmt_user: debian   
+    flavor: 1C-2GB-20GB
+  
+  #- name: opnsense
+  #  base_box:
+  #    image: opnsense
+  #    mgmt_user: freebsd
+  #  flavor: 2C-4GB-40GB
+  
+  #- name: dmz-router
+  #  base_box:
+  #    image: debian-9-x86_64 
+  #    mgmt_user: debian   
+  #  flavor: 1C-2GB-20GB
+
+
+
+wan:
+  name: internet-connection
+  cidr: 100.100.100.0/24
+
+networks:
+  #- name: dmz-network
+  #  cidr: 10.8.1.0/24
+
+  - name: kali-network
+    cidr: 192.168.1.0/24
+    #hidden: True
+
+net_mappings: 
+  - host: wazuh
+    network: kali-network
+    ip: 192.168.1.10
+
+  - host: kali
+    network: kali-network
+    ip: 192.168.1.11
+
+#  - host: kypoubuntu
+#    network: kali-network
+#    ip: 192.168.1.12
+#
+#  - host: eutubuntuserver
+#    network: kali-network
+#    ip: 192.168.1.13
+
+router_mappings:
+  #- router: dmz-router
+  #  network: dmz-network
+  #  ip: 10.8.1.1
+  #- router: opnsense
+  #  network: kali-network
+  #  ip: 192.168.1.10
+  
+  - router: kali-router
+    network: kali-network
+    ip: 192.168.1.1
+
+groups: []
+
+
+

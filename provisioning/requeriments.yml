@@ -1,0 +1,11 @@
+- name: sandbox-logging-bash
+  src: https://cyberseclab.eurecat.org:12340/root/sandbox-logging-bash.git
+  scm: git
+  version: 1.0.2
+
+- name: sandbox-logging-forward
+  src: https://cyberseclab.eurecat.org:12340/root/sandbox-logging-forward.git
+  scm: git
+  version: 1.0.1
+
+

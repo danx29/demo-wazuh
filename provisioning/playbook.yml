@@ -1,0 +1,178 @@
+
+- name: user access
+  hosts:
+    - all
+  gather_facts: yes
+  become: yes
+  become_user: root
+  roles:
+    - role: kypo-user-access
+      vars:
+        kypo_user_access_username: 'ubuntu'
+#- name: user access
+#  hosts:
+#      - all
+#  gather_facts: no
+#  become: yes
+#  become_user: root
+#  roles:
+#    - role: kypo-user-access
+#      vars:
+#        kypo_user_access_username: '{{ user }}'
+#        kypo_user_access_password: 'kypo'
+#      with_items:
+#          - kypo
+#          - root
+#      loop_control:
+#          loop_var: user
+
+
+
+#  tasks:
+#    - include_role:
+#        name: kypo-user-access
+#      vars:
+#        kypo_user_access_username: '{{ user }}'
+#        kypo_user_access_password: '{% if ansible_os_family == "FreeBSD" %}*{% else %}ubuntu{% endif %}'
+#        kypo_user_access_shell: '{% if ansible_os_family == "FreeBSD" %}/bin/tcsh{% else %}/bin/bash{% endif %}'
+#        kypo_user_access_sshd_config: '{% if ansible_os_family == "FreeBSD" %}/etc/ssh/sshd_config{% else %}/etc/ssh/sshd_config{% endif %}'
+#        kypo_user_access_home_dir: '{% if ansible_os_family == "FreeBSD" %}/usr/home/{{ user }}{% else %}/home/{{ user }}{% endif %}'
+#      loop:
+#        - kali
+#        - ubuntu
+#        - root
+#        - freebsd
+#        - centos
+#      loop_control:
+#        loop_var: user
+
+#- name: DMZ accesible a todo el mundo
+#  hosts: dmz-router
+#  become: yes
+#  tasks:
+#    - name: Habilitar IP Forwarding
+#      sysctl:
+#        name: net.ipv4.ip_forward
+#        reload: yes
+#        sysctl_set: yes
+#        value: '1'#
+
+#    - name: Permitir acceso a la DMZ desde cualquier red (incluso internet)
+#      iptables:
+#        chain: FORWARD
+#        source: 0.0.0.0/0   
+#        destination: 10.8.1.0/24 
+#        jump: ACCEPT
+#- name: interfaces
+#  hosts: corporate-router
+#  gather_facts: yes
+#  become: yes
+#  roles:
+#    - role: kypo-interface
+
+#  tasks:
+#    - include_role:
+#        name: kypo-interface
+#      xml:
+#        path: '{{ kypo_interface_opnsense_local_config_file }}'
+#        xpath: '/opnsense/interfaces/*[if[text()="{{ item.kypo_interface_device }}"]]'
+#        state: absent
+#      delegate_to: localhost
+#      loop: '{{ kypo_interface_interfaces }}'
+#      when: ansible_os_family == "FreeBSD" and kypo_interface_clean is defined and kypo_interface_clean
+
+#    - name: configure interfaces using kypo-interface role
+#      include_role:
+#       name: kypo-interface
+#      vars:
+#        kypo_interface_clean: false
+
+
+#- name: user access
+#  hosts:
+#    - all
+#  gather_facts: no
+#  become: yes
+#  become_user: root
+#  roles:
+#    - role: kypo-user-access
+#      vars:
+#        kypo_user_access_password: 'kypo'
+
+#  tasks:
+#    - include_role:
+#        name: kypo-user-access
+#      vars:
+#        kypo_user_access_username: '{{ user }}'
+#        kypo_user_access_password: 'ubuntu'
+#      loop:
+#        - kali
+#        - ubuntu
+#        - root
+#      loop_control:
+#        loop_var: user
+
+
+
+
+
+#- name: user access
+#  hosts: all:!docker_hosts
+#  gather_facts: no
+#  become: yes
+#  become_user: root
+#  tasks:
+#    - include_role:
+#        name: kypo-user-access
+#      vars:
+#        kypo_user_access_username: '{{ user }}'
+#        kypo_user_access_password: 'ubuntu'
+#      with_items:
+#        - kali
+#        - ubuntu
+#        - root
+#      loop_control:
+#        loop_var: user
+
+
+
+
+#- name: Configure user access on Windows
+#  hosts: windows
+#  become: yes
+#  become_method: runas
+#  become_user: windows
+
+  #vars:
+  #  ansible_connection: winrm
+  #  ansible_password: vagrant
+  #  ansible_port: 5986
+  #  ansible_user: windows
+  #  ansible_winrm_server_cert_validation: ignore
+  #  ansible_winrm_transport: basic
+
+#  tasks:
+#    - name: User access for Windows
+#      include_role:
+#        name: kypo-user-access-windows
+#      vars:
+#        kypo_user_access_username: 'windows'
+#        kypo_user_access_password: 'vagrant'
+#        kypo_user_access_admin: True  
+#        kypo_user_access_rdp: True   
+
+
+
+
+
+
+
+
+    
+
+
+
+  
+
+
+
